@@ -1,0 +1,49 @@
+.add-button, .btn-text {
+  all: unset;
+  box-sizing: border-box;
+}
+
+.add-button {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  background-color: #5482C7;
+  border-radius: 15px;
+  cursor: pointer;
+  padding: 0 15px;
+  height: 55px;
+  overflow: hidden;
+  width: 55px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+  position: relative;
+}
+
+.add-button:hover {
+  width: 135px;
+  background-color: #080210;
+}
+
+.plus-icon {
+  width: 25px;
+  height: 25px;
+}
+
+.add-button:hover .plus-icon {
+  filter: invert(23%) sepia(99%) saturate(7452%) hue-rotate(285deg) brightness(130%) contrast(104%);
+}
+
+.btn-text {
+  font-family: "Montserrat", sans-serif;
+  color: #5482C7;
+  font-size: 18px;
+  font-weight: 500;
+  margin-left: 15px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.add-button:hover .btn-text {
+  opacity: 1;
+}
+

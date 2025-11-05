@@ -1,0 +1,10 @@
+.request-page{
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.requests-controls{
+  display: flex;
+  gap: 2rem;
+}

@@ -1,0 +1,61 @@
+/* You can add global styles to this file, and also import other style files */
+@import './app/styles/variables.css';
+
+/* Reset básico */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  scrollbar-color: #DD22EB #ffffff;
+}
+
+.title{
+  font-family: "Monsterrat", sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 50px;
+}
+
+.button-text{
+  font-family: "Monsterrat", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 21px;
+}
+
+.body-title{
+  font-family: Roboto, sans-serif;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 37px;
+}
+
+.body-title-italic{
+  font-family: Roboto, sans-serif;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 37px;
+  font-style: italic;
+}
+
+.body-text{
+  font-family: Roboto, sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 19px;
+}
+
+

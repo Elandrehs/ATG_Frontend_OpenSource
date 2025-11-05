@@ -1,0 +1,34 @@
+<app-goback-button />
+
+<main class="vehicle-detail" *ngIf="vehicle">
+  <div class="titles-container">
+    <h2 class="subtitle">{{ vehicle.make }} {{ vehicle.model }} {{ vehicle.year }}</h2>
+    <h2 class="subtitle">Placa: {{ vehicle.plate }}</h2>
+    <h2 class="subtitle">{{ role === 'driver' ? 'Mechanic' : 'Driver' }}: {{ otherUserName }}</h2>
+  </div>
+  <div class="vehicle-section">
+    <div class="options-container">
+      <app-history-button (click)="goToHistory()" />
+      <app-add-request-button *ngIf="role === 'driver'" (click)="openRequestModal('assignment')" />
+      <app-add-reparation-button *ngIf="role === 'mechanic'" (click)="openRequestModal('maintenance')" />
+    </div>
+
+    <div class="vehicle-container">
+      <img class="vehicle-image" [src]="getVehicleImageUrl()" alt="imagen del vehículo" />
+      <div class="platform"></div>
+    </div>
+    <app-maintenance-list [maintenances]="maintenances"/>
+  </div>
+  <app-request-form-modal
+    *ngIf="showRequestModal && requestType"
+    [type]="requestType"
+    [mechanics]="mechanics"
+    [inventories]="inventories"
+    [budget]="budget"
+    (inventorySelectionChanged)="onInventorySelectionChanged($event)"
+    (requestSubmitted)="handleRequest($event)"
+    (modalClosed)="closeRequestModal()"
+  />
+
+</main>
+

@@ -1,0 +1,251 @@
+.authentication-container{
+  flex-direction: row;
+  justify-content: space-around;
+}
+
+.buttons-container{
+  display: none;
+}
+.role-selection{
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  position-anchor: --a1;
+  position-area:left;
+  margin-right:10vw ;
+}
+
+.subtitle_italic-body{
+  font-family: "Roboto",sans-serif;
+  font-weight: 300;
+  font-style: italic;
+  color: #fff;
+  font-size: 28px;
+}
+
+.selection-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 21px;
+  margin: 10px 25px;
+  height: 50px;
+  width: 150px;
+  border-radius: 30px;
+  cursor: pointer;
+  background-color: transparent;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+/* Estilos base según rol */
+.selection-button.driver {
+  color: #fff;
+  border: 3px solid #fff;
+}
+
+.selection-button.mechanic {
+  color: #5889D4;
+  border: 3px solid #5889D4;
+}
+
+/* Usamos el pseudo-clase :has (compatible con navegadores modernos) */
+.selection-button:has(input[type="radio"]:checked).driver {
+  background-color: #fff;
+  color: #080210;
+}
+
+.selection-button:has(input[type="radio"]:checked).mechanic {
+  background-color: #5889D4;
+  color: #080210;
+}
+
+
+/*definicion de orden */
+.form {
+  anchor-name: --a1;
+  font-family: "Roboto",sans-serif;
+  font-weight: 300;
+  display: flex;
+  flex-direction: column;
+  max-width: 350px;
+  padding: 15px 20px;
+  border-radius: 30px;
+  position: relative;
+  background-color: #fff;
+  color: #080210;
+  z-index: 0;
+  gap: 10px;
+}
+
+.form::after{
+  background: inherit;
+  position: absolute;
+  content: '';
+  filter: blur(25px) saturate(1.5);
+  width: 93%;
+  height: 97%;
+  scale: 1;
+  z-index: -1;
+}
+
+.form-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+  line-height: 50px;
+}
+
+.text-body{
+  font-size: 16px;
+  line-height: 19px;
+}
+
+.link{
+  color: #5889D4;
+}
+
+.link:hover{
+  color: #5888D3;
+}
+
+/*Los primeros inputs(cajas)*/
+.inputs-container{
+  display: flex;
+  flex-direction: column;
+  gap:10px;
+}
+
+.double-input {
+  display: flex;
+  width: 100%;
+  gap: 6px;
+}
+
+.form label {
+  position: relative;
+}
+
+.form label .input {
+  background-color: #CBDFF8;
+  color: #fff;
+  width: 100%;
+  padding: 20px 0 05px 10px;
+  outline: 0;
+  border: 0;
+  border-radius: 10px;
+}
+
+.form label .input + span {
+  color: #747474;
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  cursor: text;
+  transition: 0.3s ease;
+}
+
+.form label .input:placeholder-shown + span {
+  top: 12.5px;
+  font-size: 14px;
+}
+
+.form label .input:focus + span,.form label .input:valid + span {
+  color: #5889D4;
+  top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.form label .inputemail:not(:placeholder-shown) + span,.form label .inputemail:not(:placeholder-shown) + span {
+  color: #747474;
+  top: 3px;
+  font-size: 11px;
+}
+
+.form label .inputemail:not(:placeholder-shown):valid + span,.form label .inputemail:not(:placeholder-shown):valid + span {
+  color: #5889D4;
+  top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.input {
+  font-size:16px;
+}
+
+/*Checkbox de términos */
+
+.another-container{
+  display: flex;
+  align-items: center;
+}
+
+.check input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.check {
+  position: relative;
+  cursor: pointer;
+  margin-right: 6px;
+}
+
+.checkmark {
+  position: relative;
+  top: 0;
+  left: 0;
+  height: 1.3em;
+  width: 1.3em;
+  background-color: #ccc;
+  transition: all 0.3s;
+  border-radius: 5px;
+}
+
+.check input:checked ~ .checkmark {
+  background-color: #CBDFF8;
+  animation: pop 0.5s;
+  animation-direction: alternate;
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.check input:checked ~ .checkmark:after {
+  display: block;
+}
+
+.check .checkmark:after {
+  left: 0.5em;
+  top: 0.3em;
+  width: 0.35em;
+  height: 0.6em;
+  border: solid #fff;
+  border-width: 0 0.15em 0.15em 0;
+  transform: rotate(45deg);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

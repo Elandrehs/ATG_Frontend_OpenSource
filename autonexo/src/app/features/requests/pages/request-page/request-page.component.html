@@ -1,0 +1,13 @@
+<div class="request-page">
+  <h1 class="title">Requests</h1>
+  <div class="requests-controls">
+    <app-classic-button (click)="toggleView(true)">Solicitudes Enviadas</app-classic-button>
+    <app-classic-button (click)="toggleView(false)">Solicitudes Recibidas</app-classic-button>
+  </div>
+
+  <app-request-list
+    [requests]="filteredRequests"
+    [emptyMessage]="viewingSent ? 'No has enviado solicitudes' : 'No has recibido solicitudes'"
+    (view)="viewRequest($event)"
+  ></app-request-list>
+</div>

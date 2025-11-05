@@ -1,0 +1,17 @@
+<div class="request-cards-container">
+  <p class="empty-message" *ngIf="requests.length === 0">{{ emptyMessage }}</p>
+
+  <div *ngFor="let request of requests" class="request-card">
+    <mat-card class="card">
+      <mat-card-content class="card-content">
+        <img class="letter" src="/img/letter-image.png" alt="Carta">
+        <h3 class="body-title">Vehículo: {{ request.vehicle }}</h3>
+        <h3 class="body-title">Tipo: {{ request.type }}</h3>
+        <!-- <p class="body-text">Mecánico: {{ request.mechanic }}</p> --> <!-- 🔸 comentado -->
+      </mat-card-content>
+      <mat-card-actions class="card-actions">
+        <app-classic-button (click)="viewRequest(request.id)">Ver Request</app-classic-button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

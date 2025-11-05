@@ -1,0 +1,43 @@
+<app-goback-button />
+
+<div class="main-request" *ngIf="request">
+  <div class="top-section">
+    <h1 class="title">Solicitud #{{ request.id }}</h1>
+    <h2 class="title">Vehículo: {{ vehicleInfo }}</h2>
+    <h2 class="title">
+      {{ role === 'driver' ? 'Mecánico' : 'Conductor' }}: {{ counterpartName }}
+    </h2>
+
+    <!-- Mostrar botones solo si corresponde -->
+    <app-decisions-button
+      *ngIf="showDecisionButtons"
+      (accept)="
+        request.type === 'maintenance' ? acceptMaintenance() : acceptAssignment()
+      "
+      (deny)="
+        request.type === 'maintenance' ? denyMaintenance() : denyAssignment()
+      "
+    />
+  </div>
+
+  <div class="bottom-section">
+    <div class="request-detail-container">
+      <div class="titles-container">
+        <ng-container *ngIf="request.title">
+          <p class="body-text">{{ request.title }}</p>
+        </ng-container>
+        <p class="body-text">Descripción:</p>
+        <p class="body-text">"{{ request.description }}"</p>
+        <ng-container *ngIf="request.type === 'maintenance'">
+          <p class="body-text">Presupuesto: S/ {{ request.budget }}</p>
+        </ng-container>
+        <p class="body-text">Estado: {{ request.accepted ? 'Aceptada' : 'Pendiente' }}</p>
+      </div>
+    </div>
+
+    <!-- Mostrar historial solo si es mantenimiento Y el rol es driver -->
+    <app-history-button
+      *ngIf="role === 'driver' && request.type === 'maintenance'"
+    />
+  </div>
+</div>

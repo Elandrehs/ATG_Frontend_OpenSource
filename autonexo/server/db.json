@@ -1,0 +1,43 @@
+{
+  "users": [],
+  "drivers": [],
+  "mechanics": [],
+  "vehicles": [
+    {
+      "id": 1,
+      "make": "subaru",
+      "model": "impreza",
+      "year": "2015",
+      "plate": "sdv",
+      "driverId": 1,
+      "mechanicId": 0
+    },
+    {
+      "id": 2,
+      "make": "subaru",
+      "model": "impreza",
+      "year": "2015",
+      "plate": "asc",
+      "driverId": 1,
+      "mechanicId": 0
+    },
+    {
+      "id": 3,
+      "make": "subaru",
+      "model": "impreza",
+      "year": "2015",
+      "plate": "as",
+      "driverId": 1,
+      "mechanicId": 0
+    },
+    {
+      "id": 4,
+      "make": "nissan",
+      "model": "sentra",
+      "year": "2014",
+      "plate": "adc",
+      "driverId": 1,
+      "mechanicId": 0
+    }
+  ]
+}

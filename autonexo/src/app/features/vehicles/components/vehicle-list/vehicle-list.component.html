@@ -1,0 +1,26 @@
+<div class="vehicle-cards-container">
+  <p class="empty-message" *ngIf="vehicles.length === 0">
+    {{ getEmptyMessage() }}
+  </p>
+
+  <div *ngFor="let vehicle of vehicles" class="vehicle-card">
+    <mat-card class="card">
+      <div class="card-header">
+        <h3 class="body-title">{{ vehicle.make }}</h3>
+        <p class="body-text">Placa: {{ vehicle.plate }}</p>
+        <p class="body-text">Año: {{ vehicle.year }}</p>
+        <p class="body-text" *ngIf="role === 'mechanic'">Conductor: {{ vehicle.driverName }}</p>
+        <p class="body-text" *ngIf="role === 'driver'">
+          Mecánico: {{ vehicle.mechanicName || 'Aún no asignado' }}
+        </p>
+
+      </div>
+      <mat-card-content class="card-content">
+        <p class="body-text">Modelo: {{ vehicle.model }}</p>
+      </mat-card-content>
+      <mat-card-actions class="card-actions">
+        <app-classic-button  (click)="viewVehicle(vehicle.id)">Ver Vehículo</app-classic-button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

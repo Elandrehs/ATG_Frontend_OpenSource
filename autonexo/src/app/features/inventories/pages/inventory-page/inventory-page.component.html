@@ -1,0 +1,16 @@
+<div class="inventory-page">
+  <h1 class="title">Inventarios</h1>
+
+  <app-classic-button (click)="openModal()">Agregar Inventario</app-classic-button>
+
+  <app-inventory-list
+    [inventories]="inventories"
+    (inventorySelected)="handleInventorySelected($event)"
+  />
+
+  <app-inventory-form-modal
+    *ngIf="showModal"
+    (inventoryCreated)="handleInventoryCreated($event)"
+    (closeModal)="closeModal()"
+  />
+</div>

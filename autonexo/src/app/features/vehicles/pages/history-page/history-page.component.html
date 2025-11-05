@@ -1,0 +1,34 @@
+<app-goback-button />
+
+<main class="history-main">
+  <h2 class="history-title">Historial de Mantenimientos</h2>
+
+  <table class="history-table" *ngIf="completedMaintenances.length > 0">
+    <thead>
+    <tr>
+      <th>#</th>
+      <th>Vehículo</th>
+      <th>Título</th>
+      <th>Descripción</th>
+      <th>Presupuesto (S/.)</th>
+      <th>Mecánico</th>
+      <th>Conductor</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let maintenance of completedMaintenances; let i = index">
+      <td>{{ i + 1 }}</td>
+      <td>{{ maintenance.vehicleMake }} {{ maintenance.vehicleModel }} {{ maintenance.vehicleYear }}</td>
+      <td>{{ maintenance.title }}</td>
+      <td>{{ maintenance.description }}</td>
+      <td>{{ maintenance.budget }}</td>
+      <td>{{ maintenance.mechanicUsername }}</td>
+      <td>{{ maintenance.driverUsername }}</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="completedMaintenances.length === 0" class="no-data">
+    No hay mantenimientos completados registrados.
+  </p>
+</main>

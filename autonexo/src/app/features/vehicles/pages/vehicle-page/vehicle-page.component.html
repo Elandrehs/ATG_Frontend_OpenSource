@@ -1,0 +1,13 @@
+<div class="vehicle-page">
+  <h1 class="title">Vehículos</h1>
+
+  <app-add-button *ngIf="role === 'driver'" (click)="showModal = true" />
+
+  <app-vehicle-list [vehicles]="vehicles" />
+
+  <app-vehicle-form-modal
+    *ngIf="showModal"
+    (modalClosed)="showModal = false"
+    (formSubmitted)="handleFormSubmit($event)"
+  />
+</div>

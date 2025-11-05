@@ -1,0 +1,10 @@
+<app-side-bar [options]="driverOptions"></app-side-bar>
+<div class="main-container">
+  <!-- Mensaje de bienvenida -->
+  <div class="welcome-message" *ngIf="isMainPage">
+    <h1>¡Bienvenido, conductor!</h1>
+    <p>Usa la barra lateral para acceder a las funcionalidades de la aplicación.</p>
+  </div>
+
+  <router-outlet/>
+</div>

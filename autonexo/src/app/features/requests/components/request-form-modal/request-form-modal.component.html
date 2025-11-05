@@ -1,0 +1,58 @@
+<div class="modal-backdrop" (click)="close()"></div>
+<div class="modal">
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+    <h2 class="form-title">
+      {{ type === 'assignment' ? 'Assignment Info' : 'Maintenance Info' }}
+    </h2>
+
+    <div class="inputs-container">
+      <!-- Select de mecánicos solo para type assignment -->
+      <label *ngIf="type === 'assignment'">
+        <select class="input" formControlName="mechanicId">
+          <option value="" disabled selected>Selecciona un mecánico</option>
+          <option *ngFor="let mechanic of mechanics" [value]="mechanic.id">
+            {{ mechanic.username }}
+          </option>
+        </select>
+        <span>Selecciona un mecánico</span>
+      </label>
+
+      <!-- Título y descripción para mantenimiento -->
+      <label *ngIf="type === 'maintenance'">
+        <input class="input" type="text" formControlName="title" required />
+        <span>Maintenance title</span>
+      </label>
+
+      <label>
+        <input class="input" type="text" formControlName="description" />
+        <span>{{ type === 'assignment' ? '¿Qué sucedió?' : 'Maintenance description' }}</span>
+      </label>
+    </div>
+
+
+    <app-classic-button [disabled]="form.invalid">Send</app-classic-button>
+    <app-classic-button type="button" (click)="close()">Cancelar</app-classic-button>
+  </form>
+  <!-- Inventarios seleccionados (solo para mantenimiento) -->
+  <div class="inventory-data" *ngIf="type === 'maintenance'">
+    <form class="form item-form" [formGroup]="form">
+      <p *ngIf="type === 'maintenance'" class="body-text">Presupuesto estimado: S/ {{ budget }}</p>
+      <h2 class="form-title">Inventarios a Usar</h2>
+      <div class="item-inputs">
+        <div class="inputs-container item" *ngFor="let inv of inventoryInputs; let i = index">
+          <p class="body-title">Inventario #{{ i + 1 }}</p>
+          <label>
+            <select class="input" [value]="inv.id" (change)="onInventoryChange($event, i)">
+              <option value="" disabled selected>Selecciona un inventario</option>
+              <option *ngFor="let inventory of inventories" [value]="inventory.id">
+                {{ inventory.name }}
+              </option>
+            </select>
+            <span>Inventario</span>
+          </label>
+        </div>
+        <app-add-button (click)="addInventoryField()" />
+      </div>
+    </form>
+  </div>
+</div>

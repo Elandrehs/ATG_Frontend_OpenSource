@@ -1,0 +1,42 @@
+.history-main {
+  padding: 2rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.history-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 32px;
+  color: #333;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.history-table th,
+.history-table td {
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  text-align: center;
+  font-size: 15px;
+}
+
+.history-table th {
+  background-color: #f0f0f0;
+  font-weight: 600;
+  color: #222;
+}
+
+.history-table tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.no-data {
+  text-align: center;
+  color: #999;
+  font-size: 16px;
+}

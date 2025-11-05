@@ -1,0 +1,57 @@
+<main *ngIf="user" class="main-profile">
+  <div class="profile-photo">
+    <div class="circus" [style.background-image]="profileImage ? 'url(' + profileImage + ')' : 'none'">
+      <label class="custum-file-upload" for="file" [ngClass]="{ 'transparent-upload': profileImage }">
+        <div class="icon">🖼️</div>
+        <div class="text"><span>Click to upload image</span></div>
+        <input type="file" id="file" (change)="onFileSelected($event)" accept="image/*" >
+      </label>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="details">
+      <h2 class="details-title">¡Bienvenido, {{ userDetails.username }}!</h2>
+
+      <div class="details-content">
+        <div class="first-column form">
+          <label>
+            <input class="input" type="text" placeholder=" " [(ngModel)]="userDetails.username" [readonly]="!editing" />
+            <span>Username</span>
+          </label>
+
+          <label>
+            <input class="input" type="email" placeholder=" " [(ngModel)]="userDetails.email" [readonly]="!editing" />
+            <span>Correo</span>
+          </label>
+
+          <label>
+            <input class="input" type="tel" placeholder=" " [(ngModel)]="userDetails.phoneNumber" [readonly]="!editing" />
+            <span>Celular</span>
+          </label>
+        </div>
+
+        <div class="buttons-container">
+          <app-classic-button *ngIf="!editing" (click)="editing = true">
+            Editar
+          </app-classic-button>
+
+          <app-classic-button *ngIf="editing" (click)="saveChanges()">
+            Guardar
+          </app-classic-button>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="details2">
+      <h2>Marcas utilizadas</h2>
+      <div *ngIf="brandStats.length > 0">
+        <div *ngFor="let stat of brandStats">
+          <strong>{{ stat.brand }}:</strong> {{ stat.count }} vehículo(s)
+        </div>
+      </div>
+      <div *ngIf="brandStats.length === 0">No hay vehículos registrados</div>
+    </div>
+  </div>
+</main>

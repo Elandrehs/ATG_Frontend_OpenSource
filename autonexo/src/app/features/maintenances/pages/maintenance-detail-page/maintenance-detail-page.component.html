@@ -1,0 +1,23 @@
+<app-goback-button />
+<main class="inventory-detail-main">
+  <div class="inventory-detail-container" *ngIf="maintenance">
+    <div class="image-section">
+      <img class="inventory" src="/img/reparation-icon.png" alt="Mantenimiento" />
+    </div>
+
+    <div class="titles-container">
+      <h2 class="body-title">Mantenimiento: {{ maintenance.title }}</h2>
+      <p class="body-text">Descripción: {{ maintenance.description }}</p>
+      <p class="body-text">Presupuesto: S/. {{ maintenance.budget }}</p>
+      <p class="body-text">Completada: {{ maintenance.isCompleted ? 'Sí' : 'No' }}</p>
+      <p class="body-text">
+        {{ role === 'mechanic' ? 'Conductor' : 'Mecánico' }}: {{ otherUserName }}
+      </p>
+      <br />
+
+      <app-classic-button *ngIf="role === 'mechanic' && !maintenance.isCompleted" (click)="onComplete()">
+        Completar
+      </app-classic-button>
+    </div>
+  </div>
+</main>
